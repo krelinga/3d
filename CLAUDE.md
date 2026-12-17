@@ -146,7 +146,8 @@ geometry assertions in `tools/metrics.py` are the closest thing to a test.
 
 ## Environment
 
-Ubuntu Noble devcontainer with Node LTS, Claude Code, and Docker-in-Docker.
+Ubuntu Noble devcontainer with Node LTS (which the preview server needs) and
+Docker-in-Docker.
 OpenSCAD is **not** installed natively — it is reached only through the shim,
 which runs the pinned image via docker-in-docker.
 

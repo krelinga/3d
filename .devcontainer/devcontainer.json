@@ -7,6 +7,9 @@
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	"features": {
+		// Node runs the live preview server (viewer/server.mjs, docs/design/previews.md).
+		// It is not just a dependency of Claude Code: removing it breaks the preview loop.
+		"ghcr.io/devcontainers/features/node:2": { "version": "lts" },
 		"ghcr.io/devcontainers/features/docker-in-docker:2": {}
   	},
 
