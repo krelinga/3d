@@ -115,6 +115,12 @@ a `variants:` entry to `entry.yaml`.
 | `fred-drawer-pens-front` | 1.0.0 | Pen tray for the front-left of Fred's drawer organizer, four 1.5-inch cells, dovetailed to the tray behind it and the bin beside it | [fred-drawer-pens-front/v1.0.0](https://github.com/krelinga/3d/releases/tag/fred-drawer-pens-front%2Fv1.0.0) | ![fred-drawer-pens-front](thumbnails/fred-drawer-pens-front/fred-drawer-pens-front.png) |
 | `fred-drawer-pens-middle` | 1.0.0 | Pen tray for the middle-left of Fred's drawer organizer, four 1.5-inch cells, socketed to the tray in front and dovetailed to the tray behind and the bin beside it | [fred-drawer-pens-middle/v1.0.0](https://github.com/krelinga/3d/releases/tag/fred-drawer-pens-middle%2Fv1.0.0) | ![fred-drawer-pens-middle](thumbnails/fred-drawer-pens-middle/fred-drawer-pens-middle.png) |
 
+### game-boxes/project-l
+
+| Part | Version | Description | Release | Thumbnail |
+|---|---|---|---|---|
+| `buffer` | 1.0.0 | Spacer for the Project L game box - a 10mm-tall round-cornered slab, 7-13/16 x 3-1/8 inches, with a chain-link mesh of 1/4-inch openings and 1/8-inch struts | [buffer/v1.0.0](https://github.com/krelinga/3d/releases/tag/buffer%2Fv1.0.0) | ![buffer](thumbnails/buffer/buffer.png) |
+
 ### jigs
 
 | Part | Version | Description | Release | Thumbnail |
