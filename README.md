@@ -119,7 +119,7 @@ a `variants:` entry to `entry.yaml`.
 
 | Part | Version | Description | Release | Thumbnail |
 |---|---|---|---|---|
-| `buffer` | 1.0.0 | Spacer for the Project L game box - a 10mm-tall round-cornered slab, 7-13/16 x 3-1/8 inches, with a chain-link mesh of 1/4-inch openings and 1/8-inch struts | [buffer/v1.0.0](https://github.com/krelinga/3d/releases/tag/buffer%2Fv1.0.0) | ![buffer](thumbnails/buffer/buffer.png) |
+| `project-l-buffer` | 1.0.0 | Spacer for the Project L game box - a 10mm-tall round-cornered slab, 7-13/16 x 3-1/8 inches, with a chain-link mesh of 1/4-inch openings and 1/8-inch struts | [project-l-buffer/v1.0.0](https://github.com/krelinga/3d/releases/tag/project-l-buffer%2Fv1.0.0) | ![project-l-buffer](thumbnails/project-l-buffer/project-l-buffer.png) |
 
 ### jigs
 
