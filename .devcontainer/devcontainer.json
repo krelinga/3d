@@ -10,7 +10,7 @@
 		// Node runs the live preview server (viewer/server.mjs, docs/design/previews.md).
 		// It is not just a dependency of Claude Code: removing it breaks the preview loop.
 		"ghcr.io/devcontainers/features/node:2": { "version": "lts" },
-		"ghcr.io/devcontainers/features/docker-in-docker:2": {}
+		"ghcr.io/devcontainers/features/docker-in-docker:4": {}
   	},
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
