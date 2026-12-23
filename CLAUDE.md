@@ -161,9 +161,11 @@ command to run. The lessons behind the steps come from earlier parts.
    `krelinga/defaults.scad`, and fonts follow `docs/design/fonts.md`.
 
 2. **Branch from up-to-date `main`.** Run `git fetch origin` and then
-   `git switch -c <type>/<part-name> origin/main`, using a branch prefix
-   like `feat/` or `fix/`. Don't build on whatever branch happens to be
-   checked out: it may be unrelated work or already merged.
+   `git switch -c drydock/<type>/<part-name> origin/main`, where `<type>`
+   is something like `feat` or `fix`. **Branch names must start with
+   `drydock`** when the branch is created and pushed from the drydock
+   system. Don't build on whatever branch happens to be checked out: it may
+   be unrelated work or already merged.
 
 3. **Create the part.**
    - **Path.** Use `parts/<category>[/<subcategory>...]/<part-name>/`. The
@@ -208,18 +210,39 @@ command to run. The lessons behind the steps come from earlier parts.
    `gh pr edit <N> --add-reviewer krelinga`. Don't request review before the
    checks pass, and don't merge the PR yourself.
 
-8. **Release the part once the PR is merged.** `release.yml` builds from
+8. **Keep watching the PR until it is merged or closed.** Don't stop and
+   wait to be reminded. Run a polling loop in the background (Bash with
+   `run_in_background`, so you are re-invoked when it exits). Have it exit
+   when the PR's state stops being `OPEN` or a new review arrives:
+
+   ```sh
+   n=$(gh pr view <N> --json reviews --jq '.reviews | length')
+   until s=$(gh pr view <N> --json state,reviews \
+               --jq '"\(.state) \(.reviews | length)"'); [ "$s" != "OPEN $n" ]; do
+     sleep 60
+   done; echo "$s"
+   ```
+
+   - **New review:** read the review and its inline comments
+     (`gh api repos/krelinga/3d/pulls/<N>/comments`). Address each comment,
+     rerun `make pr`, push, and go back to step 6. Then reply to each
+     comment saying what changed, re-request review from `krelinga`, and
+     restart the loop.
+   - **Merged:** go on to step 9.
+   - **Closed without merging:** stop and tell the user.
+
+9. **Release the part once the PR is merged.** `release.yml` builds from
    `main`, so release only after `gh pr view <N> --json state` reports
-   `MERGED`. Start it with `gh workflow run release.yml -f part=<part-name>`,
-   find the run with `gh run list --workflow release.yml --limit 1`, and
+   `MERGED`. Skip this step if the PR changes no part. Start it with
+   `gh workflow run release.yml -f part=<part-name>`, find the run with `gh run list --workflow release.yml --limit 1`, and
    watch it with `gh run watch <run-id> --exit-status`. The workflow creates
    the `<part-name>/v<version>` tag itself (never tag by hand). It refuses a
    version that has already been released. It then pushes a README-index
    commit to `main`. Check the result with `gh release view <part-name>/v<version>`.
 
-9. **Clean up.** Run `git switch main && git pull --ff-only`, which also
-   picks up the release's index commit. Then delete the local branch with
-   `git branch -d <branch>`.
+10. **Clean up.** Run `git switch main && git pull --ff-only`, which also
+    picks up the release's index commit. Then delete the local branch with
+    `git branch -d <branch>`.
 
 ## Environment
 
