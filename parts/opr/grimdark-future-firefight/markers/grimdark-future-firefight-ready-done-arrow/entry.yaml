@@ -1,0 +1,9 @@
+version: "1.0"
+status: active
+description: Grimdark Future Firefight activation marker - a two-sided 20 x 37 x 4mm arrow with "Ready" engraved 1mm deep into one face and "Done" into the other
+camera: [0, 0, 0, 55, 0, 245, 110]
+print:
+  layer_height: 0.2
+  infill: 20
+  supports: false
+  orientation: flat on the bed, either face up
