@@ -127,4 +127,10 @@ a `variants:` entry to `entry.yaml`.
 |---|---|---|---|---|
 | `jig-drawer-pull-96mm` | 1.1.0 | Drilling jig for a 96 mm centre-to-centre drawer pull, registering off the drawer top edge with a centre sight slot | [jig-drawer-pull-96mm/v1.1.0](https://github.com/krelinga/3d/releases/tag/jig-drawer-pull-96mm%2Fv1.1.0) | ![jig-drawer-pull-96mm](thumbnails/jig-drawer-pull-96mm/jig-drawer-pull-96mm.png) |
 | `jig-drawer-pull-96mm-coupon` | 1.1.0 | Press-fit test coupon for jig-drawer-pull-96mm - five bores stepped either side of nominal, to find the diameter your printer actually produces | [jig-drawer-pull-96mm-coupon/v1.1.0](https://github.com/krelinga/3d/releases/tag/jig-drawer-pull-96mm-coupon%2Fv1.1.0) | ![jig-drawer-pull-96mm-coupon](thumbnails/jig-drawer-pull-96mm-coupon/jig-drawer-pull-96mm-coupon.png) |
+
+### mordheim/markers
+
+| Part | Version | Description | Release | Thumbnail |
+|---|---|---|---|---|
+| `mordheim-marker-stood` | 1.0.0 | Mordheim status marker - a 20 x 30 x 4mm arrow with "Stood" engraved 1mm deep into the top face; the bottom is flat | [mordheim-marker-stood/v1.0.0](https://github.com/krelinga/3d/releases/tag/mordheim-marker-stood%2Fv1.0.0) | ![mordheim-marker-stood](thumbnails/mordheim-marker-stood/mordheim-marker-stood.png) |
 <!-- END INDEX -->

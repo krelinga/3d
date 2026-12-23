@@ -45,8 +45,9 @@ updating one, check whether a claim in another has gone stale.
   `/usr/local/bin`, so `openscad` is on `PATH` for every process in the
   container.
 - **Catalog and build.** Parts live at
-  `parts/<category>/<name>/{entry.yaml,source.scad}` (7 parts across `bases/`
-  and `jigs/`), with shared modules in `lib/krelinga/`. The `Makefile`
+  `parts/<category>/<name>/{entry.yaml,source.scad}` (categories may nest,
+  e.g. `parts/mordheim/markers/<name>/`; the leaf directory name is the part
+  name), with shared modules in `lib/krelinga/`. The `Makefile`
   generates its per-part rules into `build/parts.mk` via `tools/gen_rules.py`,
   so adding a part means adding a directory and nothing else. Supporting tools:
   `catalog.py` (validate), `render_index.py` (README index block),
@@ -76,10 +77,9 @@ updating one, check whether a claim in another has gone stale.
   viewer that preserves the camera across re-renders.
 
 **Nothing from the design docs is outstanding** — all four now have an
-implementation. The one real gap is coverage rather than code: no part uses
-`text()` yet, so `check_fonts.py` reports `0 text() call(s)` and the check is
-wired but unexercised. The first part that draws text is the one that proves
-it works.
+implementation. `mordheim-marker-stood` is the first part to draw text
+(`Liberation Sans:style=Bold`), so `check_fonts.py` is now exercised rather
+than only wired.
 
 Before assuming any command, file, or convention from a design doc exists,
 check the tree.

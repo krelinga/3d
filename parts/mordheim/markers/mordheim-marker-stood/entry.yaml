@@ -1,0 +1,9 @@
+version: "1.0"
+status: active
+description: Mordheim status marker - a 20 x 30 x 4mm arrow with "Stood" engraved 1mm deep into the top face; the bottom is flat
+camera: [0, 0, 0, 55, 0, 245, 100]
+print:
+  layer_height: 0.2
+  infill: 20
+  supports: false
+  orientation: flat on the bed, text facing up
