@@ -132,5 +132,6 @@ a `variants:` entry to `entry.yaml`.
 
 | Part | Version | Description | Release | Thumbnail |
 |---|---|---|---|---|
+| `mordheim-marker-ready-done` | 1.0.0 | Mordheim status marker - a two-sided 30 x 20 x 4mm rounded rectangle with "Ready" engraved 1mm deep into one face and "Done" into the other | [mordheim-marker-ready-done/v1.0.0](https://github.com/krelinga/3d/releases/tag/mordheim-marker-ready-done%2Fv1.0.0) | ![mordheim-marker-ready-done](thumbnails/mordheim-marker-ready-done/mordheim-marker-ready-done.png) |
 | `mordheim-marker-stood` | 1.0.0 | Mordheim status marker - a 20 x 30 x 4mm arrow with "Stood" engraved 1mm deep into the top face; the bottom is flat | [mordheim-marker-stood/v1.0.0](https://github.com/krelinga/3d/releases/tag/mordheim-marker-stood%2Fv1.0.0) | ![mordheim-marker-stood](thumbnails/mordheim-marker-stood/mordheim-marker-stood.png) |
 <!-- END INDEX -->

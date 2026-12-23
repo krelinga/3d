@@ -1,0 +1,49 @@
+include <krelinga/defaults.scad>
+
+// Mordheim status marker: a rounded rectangle with "Ready" engraved into one
+// face and "Done" into the other; flip it over once the model has acted.
+//
+// Footprint, thickness, font, text size and engraving depth all match
+// mordheim-marker-stood so the markers read as one set on the table.
+
+/* [Body] */
+length = 30;
+width = 20;
+thickness = 4;
+corner_radius = 3;
+
+/* [Text] */
+top_label = "Ready";
+bottom_label = "Done";
+// Same face and size as mordheim-marker-stood, which picked them to match a
+// reference marker. See docs/design/fonts.md.
+font = "Liberation Sans:style=Bold";
+text_size = 4.2;
+// Cut from both faces, so this must stay well under half the thickness
+engrave_depth = 1;
+
+module body_outline() {
+    offset(r = corner_radius)
+        square([length - 2 * corner_radius, width - 2 * corner_radius],
+               center = true);
+}
+
+// Cuts `label` into the top face, reading along the length.
+module engraving(label) {
+    // Overshoot the face so the cut leaves no coincident skin.
+    translate([0, 0, thickness / 2 - engrave_depth])
+        linear_extrude(engrave_depth + 1)
+            text(label, size = text_size, font = font,
+                 halign = "center", valign = "center");
+}
+
+// Modelled centred on Z so that the second face is a plain half turn of the
+// first. Turning about X (rather than mirroring) keeps "Done" readable, and
+// upright when the marker is flipped over its long edge.
+translate([0, 0, thickness / 2])
+    difference() {
+        translate([0, 0, -thickness / 2])
+            linear_extrude(thickness) body_outline();
+        engraving(top_label);
+        rotate([180, 0, 0]) engraving(bottom_label);
+    }
