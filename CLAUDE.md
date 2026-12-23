@@ -213,12 +213,16 @@ command to run. The lessons behind the steps come from earlier parts.
 8. **Keep watching the PR until it is merged or closed.** Don't stop and
    wait to be reminded. Run a polling loop in the background (Bash with
    `run_in_background`, so you are re-invoked when it exits). Have it exit
-   when the PR's state stops being `OPEN` or a new review arrives:
+   when the PR's state stops being `OPEN` or a new review from `krelinga`
+   arrives. Count only `krelinga`'s reviews. Your own replies to review
+   comments are also recorded as reviews, so counting every review would
+   make the loop stop on your own reply:
 
    ```sh
-   n=$(gh pr view <N> --json reviews --jq '.reviews | length')
+   q='[.reviews[] | select(.author.login == "krelinga")] | length'
+   n=$(gh pr view <N> --json reviews --jq "$q")
    until s=$(gh pr view <N> --json state,reviews \
-               --jq '"\(.state) \(.reviews | length)"'); [ "$s" != "OPEN $n" ]; do
+               --jq "\"\\(.state) \\($q)\""); [ "$s" != "OPEN $n" ]; do
      sleep 60
    done; echo "$s"
    ```
