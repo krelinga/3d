@@ -144,6 +144,106 @@ geometry assertions in `tools/metrics.py` are the closest thing to a test.
   not assumed. `tools/metrics.py`'s assertions are the only thing catching
   non-manifold output, which makes them load-bearing rather than belt-and-braces.
 
+## Adding a new part — the end-to-end workflow
+
+Follow these steps in order when asked to add a part. Each step names the
+command to run. The lessons behind the steps come from earlier parts.
+
+1. **Clarify the requirements if needed.** Ask before building when the request
+   leaves out a dimension, a fit, or which features to keep. If a reference
+   mesh is attached, measure it rather than eyeballing it. Copy it under
+   `build/` first: that directory is git-ignored and inside the shim's mount.
+   Bare `python3` is the toolchain shim (it resolves to `bin/python3`), and
+   trimesh in the image gives you the bbox, the Z levels and per-level areas.
+   For pictures, render a `projection(cut=true)` slice with `openscad`.
+   Report what you measured before you build. Don't ask about things the
+   repo already decides: units are mm, tessellation comes from
+   `krelinga/defaults.scad`, and fonts follow `docs/design/fonts.md`.
+
+2. **Branch from up-to-date `main`.** Run `git fetch origin` and then
+   `git switch -c drydock/<type>/<part-name> origin/main`, where `<type>`
+   is something like `feat` or `fix`. **Branch names must start with
+   `drydock`** when the branch is created and pushed from the drydock
+   system. Don't build on whatever branch happens to be checked out: it may
+   be unrelated work or already merged.
+
+3. **Create the part.**
+   - **Path.** Use `parts/<category>[/<subcategory>...]/<part-name>/`. The
+     **leaf directory name is the part name**, and part names are unique
+     across the whole repo. If the user gives a path and a part name that
+     disagree, use the part name for the leaf directory and say so.
+   - **`entry.yaml`.** Start with `version: "1.0"`, `status: active`, a
+     `description` (it lands in the README index), a `camera`, and a
+     `print:` block. Copy the shape from an existing part.
+   - **`source.scad`.** Start with `include <krelinga/defaults.scad>` (and
+     `units.scad` if you use `inch`). Put tunables in Customizer
+     `/* [Section] */` groups. Comment the *why*: where a dimension came
+     from, and why a font was chosen.
+   - **Text.** Name the font explicitly and pick only from the families in
+     `fonts.md`. To match a reference, compare candidates by rendered
+     extents rather than by name.
+   - **Camera.** Check the thumbnail by looking at it. If the part has text,
+     turn the camera so the text reads the right way up.
+
+4. **Run `make pr` and inspect the result.** It must end with "Ready to
+   push". Read the part's `out/<name>/*.metrics.json` (bbox and watertight)
+   and look at the thumbnail. Then commit together: the part directory, its
+   `thumbnails/<name>/` PNG, the regenerated `README.md`, and any
+   `CLAUDE.md` / design-doc claims the part makes stale (part counts,
+   "no part uses X yet").
+
+5. **Push and open the PR.** Run `git push -u origin <branch>` and then
+   `gh pr create --base main`. In the body, list the dimensions, the
+   features, and any choices the user didn't specify (font, depth, path
+   adjustments).
+
+6. **Watch CI and fix what fails.** Run `gh pr checks <N> --watch`. If a
+   check fails, read the log (`gh run view <run> --log-failed`), fix the
+   cause locally, rerun `make pr`, push a new commit, and watch again.
+   Never bypass a gate. In particular, don't loosen `THUMB_TOLERANCE_PX`
+   to get past a thumbnail failure. If the thumbnail check fails, the
+   `regenerated-thumbnails` artifact holds CI's PNGs. When CI passes, read
+   the PR's metrics comment: for a new part it should say "unreleased, no
+   baseline: <name>" and report every other part unchanged.
+
+7. **Request review once CI is green.** Run
+   `gh pr edit <N> --add-reviewer krelinga`. Don't request review before the
+   checks pass, and don't merge the PR yourself.
+
+8. **Keep watching the PR until it is merged or closed.** Don't stop and
+   wait to be reminded. Run a polling loop in the background (Bash with
+   `run_in_background`, so you are re-invoked when it exits). Have it exit
+   when the PR's state stops being `OPEN` or a new review arrives:
+
+   ```sh
+   n=$(gh pr view <N> --json reviews --jq '.reviews | length')
+   until s=$(gh pr view <N> --json state,reviews \
+               --jq '"\(.state) \(.reviews | length)"'); [ "$s" != "OPEN $n" ]; do
+     sleep 60
+   done; echo "$s"
+   ```
+
+   - **New review:** read the review and its inline comments
+     (`gh api repos/krelinga/3d/pulls/<N>/comments`). Address each comment,
+     rerun `make pr`, push, and go back to step 6. Then reply to each
+     comment saying what changed, re-request review from `krelinga`, and
+     restart the loop.
+   - **Merged:** go on to step 9.
+   - **Closed without merging:** stop and tell the user.
+
+9. **Release the part once the PR is merged.** `release.yml` builds from
+   `main`, so release only after `gh pr view <N> --json state` reports
+   `MERGED`. Skip this step if the PR changes no part. Start it with
+   `gh workflow run release.yml -f part=<part-name>`, find the run with `gh run list --workflow release.yml --limit 1`, and
+   watch it with `gh run watch <run-id> --exit-status`. The workflow creates
+   the `<part-name>/v<version>` tag itself (never tag by hand). It refuses a
+   version that has already been released. It then pushes a README-index
+   commit to `main`. Check the result with `gh release view <part-name>/v<version>`.
+
+10. **Clean up.** Run `git switch main && git pull --ff-only`, which also
+    picks up the release's index commit. Then delete the local branch with
+    `git branch -d <branch>`.
+
 ## Environment
 
 Ubuntu Noble devcontainer with Node LTS (which the preview server needs) and
