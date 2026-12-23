@@ -4,11 +4,12 @@ include <krelinga/defaults.scad>
 // "Ready" engraved into one face and "Done" into the other; flip it over once
 // the model has acted.
 //
-// Footprint, thickness, font and engraving depth all match
-// mordheim-marker-stood, which this was modelled on.
+// Width, thickness, font and engraving depth all match mordheim-marker-stood,
+// which this was modelled on.
 
 /* [Body] */
-length = 30;
+// Matches grimdark-future-firefight-fatigue-shaken, whose longer words set it
+length = 34;
 width = 20;
 thickness = 4;
 corner_radius = 3;

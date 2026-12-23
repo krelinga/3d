@@ -3,12 +3,12 @@ include <krelinga/defaults.scad>
 // Grimdark Future: Firefight status marker: a rounded rectangle with "Fatigue"
 // engraved into one face and "Shaken" into the other.
 //
-// Everything but the length matches grimdark-future-firefight-ready-done, so
+// Everything but the words matches grimdark-future-firefight-ready-done, so
 // the two read as one set on the table.
 
 /* [Body] */
-// 4 mm longer than the ready-done marker's 30. Both words are about 25.2 mm
-// wide against 21.4 for "Ready", so this keeps the same 4.3 mm end margins.
+// Both words are about 25.2 mm wide, so this leaves end margins of about
+// 4.3 mm. The ready-done marker takes its length from here; change both.
 length = 34;
 width = 20;
 thickness = 4;
