@@ -1,9 +1,0 @@
-version: "1.0"
-status: active
-description: Mordheim status marker - a two-sided 30 x 20 x 4mm rounded rectangle with "Ready" engraved 1mm deep into one face and "Done" into the other
-camera: [0, 0, 0, 40, 0, 20, 100]
-print:
-  layer_height: 0.2
-  infill: 20
-  supports: false
-  orientation: flat on the bed, either face up

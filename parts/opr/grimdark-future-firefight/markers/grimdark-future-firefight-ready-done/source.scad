@@ -1,10 +1,11 @@
 include <krelinga/defaults.scad>
 
-// Mordheim status marker: a rounded rectangle with "Ready" engraved into one
-// face and "Done" into the other; flip it over once the model has acted.
+// Grimdark Future: Firefight activation marker: a rounded rectangle with
+// "Ready" engraved into one face and "Done" into the other; flip it over once
+// the model has acted.
 //
 // Footprint, thickness, font and engraving depth all match
-// mordheim-marker-stood so the markers read as one set on the table.
+// mordheim-marker-stood, which this was modelled on.
 
 /* [Body] */
 length = 30;
