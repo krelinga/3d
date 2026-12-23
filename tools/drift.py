@@ -199,7 +199,9 @@ def main() -> int:
     if unchanged:
         print(f"unchanged: {len(unchanged)} part(s)")
     if not real_drift and not toolchain_moved:
-        print("\nNo geometry change since the last release."
+        # "Unexpected" because a part that changed and was bumped is not listed
+        # above, so claiming that nothing changed would be false.
+        print("\nNo unexpected geometry change since the last release."
               if args.review else "\nNo drift.")
     return 0
 

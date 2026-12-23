@@ -54,6 +54,11 @@ updating one, check whether a claim in another has gone stale.
   `metrics.py` (3MF → STL + geometry metrics), `drift.py` (built metrics vs.
   the last release), `check_fonts.py` (see below), `build_record.py` and
   `print_md.py` (release assets).
+- **`drift.py` omits version-bumped parts on purpose.** It exists to catch a
+  *forgotten* version bump. A part whose geometry changed and whose version was
+  bumped is therefore not listed in the text report, nor counted as
+  "unchanged". That is not a bug to fix; `--json` lists such parts under
+  `changed_but_version_bumped`.
 - **Committed thumbnails.** `thumbnails/<part>/<part>.png`, rendered by
   `make thumbnails`. The rules call `tools/place_thumbnail.sh` rather than
   `mv`: a fresh render replaces the committed PNG only if it differs by more
@@ -204,7 +209,10 @@ command to run. The lessons behind the steps come from earlier parts.
    to get past a thumbnail failure. If the thumbnail check fails, the
    `regenerated-thumbnails` artifact holds CI's PNGs. When CI passes, read
    the PR's metrics comment: for a new part it should say "unreleased, no
-   baseline: <name>" and report every other part unchanged.
+   baseline: <name>" and report every other part unchanged. An existing part
+   whose geometry changed with a version bump is deliberately not listed (see
+   `drift.py` under "Current state"), so the comment can still end with "No
+   unexpected geometry change since the last release."
 
 7. **Request review once CI is green.** Run
    `gh pr edit <N> --add-reviewer krelinga`. Don't request review before the
