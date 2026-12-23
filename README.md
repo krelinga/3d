@@ -138,5 +138,6 @@ a `variants:` entry to `entry.yaml`.
 
 | Part | Version | Description | Release | Thumbnail |
 |---|---|---|---|---|
+| `grimdark-future-firefight-fatigue-shaken` | 1.0.0 | Grimdark Future Firefight status marker - a two-sided 34 x 20 x 4mm rounded rectangle with "Fatigue" engraved 1mm deep into one face and "Shaken" into the other | [grimdark-future-firefight-fatigue-shaken/v1.0.0](https://github.com/krelinga/3d/releases/tag/grimdark-future-firefight-fatigue-shaken%2Fv1.0.0) | ![grimdark-future-firefight-fatigue-shaken](thumbnails/grimdark-future-firefight-fatigue-shaken/grimdark-future-firefight-fatigue-shaken.png) |
 | `grimdark-future-firefight-ready-done` | 1.0.0 | Grimdark Future Firefight activation marker - a two-sided 30 x 20 x 4mm rounded rectangle with "Ready" engraved 1mm deep into one face and "Done" into the other | [grimdark-future-firefight-ready-done/v1.0.0](https://github.com/krelinga/3d/releases/tag/grimdark-future-firefight-ready-done%2Fv1.0.0) | ![grimdark-future-firefight-ready-done](thumbnails/grimdark-future-firefight-ready-done/grimdark-future-firefight-ready-done.png) |
 <!-- END INDEX -->
