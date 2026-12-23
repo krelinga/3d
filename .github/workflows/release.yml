@@ -97,8 +97,27 @@ jobs:
               echo "Changes since \`$prev\`:"
               echo ""
               echo '```'
+              # --json, because drift.py's text report deliberately omits a part
+              # whose version was bumped, and a re-released part always was.
               ./bin/python3 tools/drift.py --baselines baselines --image "$image" \
-                2>/dev/null | sed -n "/$name/,/^$/p" || echo "(no comparable baseline)"
+                --json 2>/dev/null | jq -r --arg part "$name" '
+                  ([.drift[], .changed_but_version_bumped[]]
+                    | map(select(.part == $part)) | first) as $changed
+                  | [.incomparable[] | select(startswith($part + "/"))] as $incomparable
+                  | if $changed then
+                      # A single-variant part is its own variant name; drop it.
+                      ($changed.reasons[] | ltrimstr($part + ": ")),
+                      (if .toolchain_moved | index($part) then
+                        "(the toolchain image also changed since that release)"
+                      else empty end)
+                    elif (.unchanged | index($part)) and ($incomparable == []) then
+                      "No geometry change."
+                    else empty end,
+                    ($incomparable[] | "\(.): no comparable baseline"),
+                    (if .unreleased | index($part) then
+                      "(no comparable baseline)"
+                    else empty end)
+                ' || echo "(no comparable baseline)"
               echo '```'
             else
               echo "First release of this part."
