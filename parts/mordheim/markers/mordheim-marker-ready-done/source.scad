@@ -3,7 +3,7 @@ include <krelinga/defaults.scad>
 // Mordheim status marker: a rounded rectangle with "Ready" engraved into one
 // face and "Done" into the other; flip it over once the model has acted.
 //
-// Footprint, thickness, font, text size and engraving depth all match
+// Footprint, thickness, font and engraving depth all match
 // mordheim-marker-stood so the markers read as one set on the table.
 
 /* [Body] */
@@ -15,10 +15,11 @@ corner_radius = 3;
 /* [Text] */
 top_label = "Ready";
 bottom_label = "Done";
-// Same face and size as mordheim-marker-stood, which picked them to match a
-// reference marker. See docs/design/fonts.md.
+// Same face as mordheim-marker-stood, which picked it to match a reference
+// marker. See docs/design/fonts.md.
 font = "Liberation Sans:style=Bold";
-text_size = 4.2;
+// 25% larger than the arrow's 4.2: this body has no narrow shaft to fit inside
+text_size = 5.25;
 // Cut from both faces, so this must stay well under half the thickness
 engrave_depth = 1;
 
