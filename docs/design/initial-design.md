@@ -143,6 +143,7 @@ tools/
   gen_rules.py            # entry.yaml → generated make rules
   metrics.py              # mesh metrics + manifold assertion
   drift.py                # compare metrics against a baseline release
+  test_drift.py           # unit tests; run by `make test`
   render_index.py         # regenerate the README index table
 bin/                      # reaches the pinned toolchain image; see openscad-image.md
 viewer/                   # live iteration preview server; see previews.md
@@ -1005,8 +1006,8 @@ Input: part name. Optional input: ref (defaults to `main`).
    `<name>-v<version>-PRINT.md`, and `SHA256SUMS`.
 6. Generate release notes from the metrics diff against the previous release of
    that part, not a flat commit log:
-   `bracket (v2.2 → v2.3): volume +3.1%, bbox 40×40×20 → 40×40×22`
-   For a first release, note that instead.
+   e.g. `bbox x 30->34`, `volume 2279.65 -> 2599.65 (+14.04%)`. Written by
+   `drift.py --release-notes`. For a first release, note that instead.
 7. `gh release create --latest=false`. GitHub's "Latest" badge is repo-wide, so
    with interleaved per-part releases it would always be misleading. No part
    release claims it.

@@ -98,7 +98,7 @@ jobs:
               echo ""
               echo '```'
               ./bin/python3 tools/drift.py --baselines baselines --image "$image" \
-                2>/dev/null | sed -n "/$name/,/^$/p" || echo "(no comparable baseline)"
+                --release-notes "$name"
               echo '```'
             else
               echo "First release of this part."

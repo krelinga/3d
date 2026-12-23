@@ -48,7 +48,7 @@ PARTS := $(shell find parts -name entry.yaml 2>/dev/null)
 # the directories catches exactly the cases the file list cannot.
 PART_DIRS := $(shell find parts -type d 2>/dev/null)
 
-.PHONY: all pr check catalog-check index index-check fonts-check thumbnails clean help
+.PHONY: all pr check catalog-check index index-check fonts-check test thumbnails clean help
 .DEFAULT_GOAL := all
 
 $(BUILD)/parts.mk: $(PARTS) $(PART_DIRS) tools/gen_rules.py tools/catalog.py
@@ -75,6 +75,7 @@ thumbnails: $(THUMBNAILS)
 pr:
 	@$(MAKE) --no-print-directory catalog-check
 	@$(MAKE) --no-print-directory fonts-check
+	@$(MAKE) --no-print-directory test
 	@$(MAKE) --no-print-directory -j$(JOBS) all
 	@$(MAKE) --no-print-directory -B thumbnails
 	@$(MAKE) --no-print-directory index
@@ -108,10 +109,15 @@ index-check:
 fonts-check:
 	$(PYTHON) tools/check_fonts.py
 
+# Unit tests for the tools themselves: tools/test_*.py, stdlib unittest, so the
+# toolchain image needs nothing extra.
+test:
+	$(PYTHON) -m unittest discover -s tools
+
 # Everything CI can check without building. The index check is included
 # deliberately: without it `make check` passes on a stale index and the first
 # sign of trouble is a failed PR, which is the loop this target exists to close.
-check: catalog-check index-check fonts-check
+check: catalog-check index-check fonts-check test
 
 clean:
 	rm -rf $(OUT) $(BUILD)
@@ -120,7 +126,8 @@ help:
 	@echo "make pr         everything to do before opening a PR (start here)"
 	@echo ""
 	@echo "make            build every part and variant (3mf + stl + metrics)"
-	@echo "make check      validate the catalog, README index and fonts"
+	@echo "make check      validate the catalog, README index and fonts; run tests"
+	@echo "make test       run the tools' unit tests"
 	@echo "make index      regenerate the README index block"
 	@echo "make thumbnails render the committed PNGs for PR review"
 	@echo "make clean      remove out/ and build/"

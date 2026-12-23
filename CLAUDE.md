@@ -58,7 +58,8 @@ updating one, check whether a claim in another has gone stale.
   *forgotten* version bump. A part whose geometry changed and whose version was
   bumped is therefore not listed in the text report, nor counted as
   "unchanged". That is not a bug to fix; `--json` lists such parts under
-  `changed_but_version_bumped`.
+  `changed_but_version_bumped`, and `--release-notes PART` (used by
+  `release.yml`) describes them.
 - **Committed thumbnails.** `thumbnails/<part>/<part>.png`, rendered by
   `make thumbnails`. The rules call `tools/place_thumbnail.sh` rather than
   `mv`: a fresh render replaces the committed PNG only if it differs by more
@@ -95,13 +96,13 @@ check the tree.
 make pr    # validate, build, regenerate thumbnails + README index; run before pushing
 ```
 
-Individual targets exist (`make check`, `make index`, `make thumbnails`) but
+Individual targets exist (`make check`, `make test`, `make index`, `make thumbnails`) but
 `make pr` runs them in CI's order and regenerates rather than only checking.
 
 A committed `pre-commit` hook (`.githooks/pre-commit`, enabled via
 `core.hooksPath` in `postCreateCommand`) runs `make check` on every commit:
-catalog validation, README-index freshness and font resolution, about a
-second. It does not build or check thumbnails. It validates the *working
+catalog validation, README-index freshness, font resolution and the tools'
+unit tests, about a second. It does not build or check thumbnails. It validates the *working
 tree*, not the staged content, so a partially staged tree can produce a false
 pass or fail — it is a fast first filter, not the authority. Bypass with
 `git commit --no-verify`.
@@ -122,8 +123,11 @@ Live preview while editing (then open the forwarded port 5173):
 node viewer/server.mjs minibase-one-inch      # --format stl|3mf, --port N
 ```
 
-There is no test suite or linter. CI is the four workflows above; the
-geometry assertions in `tools/metrics.py` are the closest thing to a test.
+`make test` runs the tools' unit tests (`tools/test_*.py`, stdlib `unittest`);
+only `drift.py` has any so far. Prefer putting logic in a tested tool over
+`jq`/`sed` in a workflow. There is no linter. CI is the four workflows above;
+the parts themselves are checked by the geometry assertions in
+`tools/metrics.py`.
 
 ### Gotchas that have already bitten
 

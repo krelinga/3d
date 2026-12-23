@@ -40,6 +40,9 @@ jobs:
       - name: Verify fonts resolve
         run: make fonts-check
 
+      - name: Run the tools' unit tests
+        run: make test
+
       - name: Build every part and variant
         run: make -j"$(nproc)"
 
